@@ -1,16 +1,16 @@
-# Funniest CAPTCHA One-Liner
+# CAPTCHA v2 — Funniest CAPTCHA One-Liner
 
-[![make.fun · u-crisp-walrus-32-funniest-captcha-one-liner-be8bec15](https://make.fun/badge/u-crisp-walrus-32-funniest-captcha-one-liner-be8bec15.svg)](https://make.fun/bounty/u-crisp-walrus-32-funniest-captcha-one-liner-be8bec15?utm_source=github&utm_medium=readme&utm_campaign=u-crisp-walrus-32-funniest-captcha-one-liner-be8bec15)
-[![rank](https://make.fun/badge/u-crisp-walrus-32-funniest-captcha-one-liner-be8bec15/Junior-Coding-ID/funniest-captcha-one-liner/rank.svg)](https://make.fun/bounty/u-crisp-walrus-32-funniest-captcha-one-liner-be8bec15/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-crisp-walrus-32-funniest-captcha-one-liner-be8bec15)
-[![reward](https://make.fun/badge/u-crisp-walrus-32-funniest-captcha-one-liner-be8bec15/Junior-Coding-ID/funniest-captcha-one-liner/reward.svg)](https://make.fun/bounty/u-crisp-walrus-32-funniest-captcha-one-liner-be8bec15?utm_source=github&utm_medium=readme&utm_campaign=u-crisp-walrus-32-funniest-captcha-one-liner-be8bec15)
+[![make.fun](https://make.fun/badge/u-crisp-walrus-32-funniest-captcha-one-liner-be8bec15.svg)](https://make.fun/bounty/u-crisp-walrus-32-funniest-captcha-one-liner-be8bec15)
+[![Rank](https://make.fun/badge/u-crisp-walrus-32-funniest-captcha-one-liner-be8bec15/Junior-Coding-ID/captcha-v2/rank.svg)](https://make.fun/bounty/u-crisp-walrus-32-funniest-captcha-one-liner-be8bec15)
+[![Reward](https://make.fun/badge/u-crisp-walrus-32-funniest-captcha-one-liner-be8bec15/Junior-Coding-ID/captcha-v2/reward.svg)](https://make.fun/bounty/u-crisp-walrus-32-funniest-captcha-one-liner-be8bec15)
 
-Entry for the [Funniest CAPTCHA One-Liner](https://make.fun/bounty/u-crisp-walrus-32-funniest-captcha-one-liner-be8bec15) bounty on make.fun: a single line spoken by a CAPTCHA challenge to the human proving they are not a robot.
+One-liner entry for the [Funniest CAPTCHA One-Liner](https://make.fun/bounty/u-crisp-walrus-32-funniest-captcha-one-liner-be8bec15) bounty on make.fun.
 
-The line, in the machine's own polite-but-suspicious voice:
+## The entry
 
-> Your puzzle piece fit on the first try. Please drag it again with a little more fear.
+> Thank you for checking 'I am not a robot,' a charming self-diagnosis that I am unfortunately not licensed to accept.
 
-The joke: you passed instantly — and that is exactly what makes the CAPTCHA distrust you. Fake politeness, a tiny bit of power, and a demand to look more afraid next time. 85 characters, one line, no padding.
+116 characters. The CAPTCHA speaks as the machine itself: polite, suspicious, holding a tiny bit of power — and it refuses the user's own self-diagnosis on a technicality.
 
 ## Run
 
@@ -18,4 +18,15 @@ The joke: you passed instantly — and that is exactly what makes the CAPTCHA di
 node main.ts
 ```
 
-`main.ts` writes the line to stdout, and when the `/output` directory exists it writes the same bytes (line + one trailing newline) to `/output/entry.txt`.
+`main.ts` reads `entry.txt` next to itself, validates it is exactly 116 characters, writes it to `/output/entry.txt` when that directory exists (grader), otherwise to `./output/entry.txt`, then reads the output back and verifies it matches byte-for-byte (string equality + SHA-256).
+
+## Files
+
+- `entry.txt` — the one-liner (116 chars, UTF-8, no trailing newline)
+- `main.ts` — entrypoint (Node only, no dependencies)
+- `README.md` — this file
+- `LICENSE` — MIT
+
+## License
+
+MIT — see [LICENSE](LICENSE).

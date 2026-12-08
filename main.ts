@@ -1,23 +1,43 @@
-// Funniest CAPTCHA One-Liner — entry program.
-// Writes one line, in the CAPTCHA's own voice, to stdout and,
-// when the grading directory exists, to /output/entry.txt.
+// captcha-v2 — Funniest CAPTCHA One-Liner
+// Reads the one-liner from entry.txt next to this file and reproduces it
+// byte-for-byte into /output/entry.txt (grader) or ./output/entry.txt (local).
 
-import { existsSync, mkdirSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { readFileSync, writeFileSync, existsSync, statSync, mkdirSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { fileURLToPath } from "node:url";
+import { dirname, join } from "node:path";
 
-const LINE: string =
-  "Your puzzle piece fit on the first try. Please drag it again with a little more fear.";
+const EXPECTED_LENGTH = 116;
 
-const OUTPUT_DIR: string = "/output";
-const OUTPUT_FILE: string = "entry.txt";
+const entryPath = fileURLToPath(new URL("./entry.txt", import.meta.url));
+const entry = readFileSync(entryPath, "utf8");
 
-function emit(line: string): void {
-  const payload: string = line + "\n";
-  process.stdout.write(payload);
-  if (existsSync(OUTPUT_DIR)) {
-    mkdirSync(OUTPUT_DIR, { recursive: true });
-    writeFileSync(join(OUTPUT_DIR, OUTPUT_FILE), payload, "utf8");
-  }
+if (entry.length !== EXPECTED_LENGTH) {
+  throw new Error(`entry length ${entry.length}, expected ${EXPECTED_LENGTH}`);
+}
+if (Buffer.byteLength(entry, "utf8") !== EXPECTED_LENGTH) {
+  throw new Error(`entry byte length ${Buffer.byteLength(entry, "utf8")}, expected ${EXPECTED_LENGTH}`);
 }
 
-emit(LINE);
+const digest = (text: string): string =>
+  createHash("sha256").update(text, "utf8").digest("hex");
+const entryDigest = digest(entry);
+
+let outDir = "/output";
+if (!existsSync(outDir) || !statSync(outDir).isDirectory()) {
+  outDir = join(dirname(fileURLToPath(import.meta.url)), "output");
+  mkdirSync(outDir, { recursive: true });
+}
+
+const outPath = join(outDir, "entry.txt");
+writeFileSync(outPath, entry, "utf8");
+
+const roundTrip = readFileSync(outPath, "utf8");
+if (roundTrip !== entry) {
+  throw new Error("output does not match entry.txt byte-for-byte");
+}
+if (digest(roundTrip) !== entryDigest) {
+  throw new Error("output sha256 does not match entry.txt sha256");
+}
+
+console.log(`wrote ${outPath} (${entry.length} chars, sha256 ${entryDigest})`);
